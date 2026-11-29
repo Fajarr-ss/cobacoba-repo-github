@@ -6,15 +6,13 @@
   <title>Real Drum Overhead</title>
   <style>
     :root {
-      --bg-a: #0a0c10;
-      --bg-b: #141820;
-      --rib: rgba(255, 255, 255, 0.032);
-      --head-dark: #28363e;
+      --bg-a: #090b0f;
+      --bg-b: #141923;
+      --rib: rgba(255, 255, 255, 0.03);
+      --head-dark: #25333b;
       --head-mid: #3a4f59;
-      --rim: #c8cfd6;
-      --rim-dark: #555e68;
-      --accent: #38bdf8;
-      --text: #f1f5f9;
+      --rim-dark: #4c5560;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
 
@@ -39,7 +37,7 @@
           transparent 2px,
           transparent 10px
         ),
-        radial-gradient(circle at 50% 52%, var(--bg-b), var(--bg-a) 78%);
+        radial-gradient(circle at 50% 50%, var(--bg-b), var(--bg-a) 80%);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
@@ -47,20 +45,19 @@
 
     .topbar {
       position: fixed;
-      top: 10px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 30;
+      z-index: 40;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 6px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(15, 20, 29, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      background: rgba(15, 20, 29, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
     .topbar.collapsed {
@@ -70,25 +67,20 @@
     }
 
     .btn {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
-
     .btn.active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.6);
-      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.65);
     }
 
     .status {
@@ -100,25 +92,22 @@
 
     .reopen-btn {
       position: fixed;
-      top: 10px;
-      right: 12px;
-      z-index: 29;
+      top: 8px;
+      right: 10px;
+      z-index: 39;
       display: none;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 20, 29, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 20, 29, 0.85);
       color: var(--text);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
     .reopen-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      display: inline-block;
     }
 
     .stage {
@@ -137,25 +126,23 @@
       background: transparent;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      transition: transform 0.055s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      transition: transform 0.05s ease-out;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .pad.hit {
-      transform: translate(-50%, -50%) scale(0.94);
+      transform: translate(-50%, -50%) scale(0.93);
     }
 
     .drum-shell {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #7d8792, var(--rim-dark) 78%, #22272e 100%);
-      padding: clamp(5px, 0.9vw, 11px);
-      box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.72),
-        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 35% 30%, #838e9a, var(--rim-dark) 78%, #20252c 100%);
+      padding: clamp(4px, 0.7vmin, 9px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -165,31 +152,27 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, var(--head-mid), var(--head-dark) 74%, #192228 100%);
-      border: 2px solid rgba(18, 24, 28, 0.85);
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+      background: radial-gradient(circle at 50% 45%, var(--head-mid), var(--head-dark) 75%, #172026 100%);
+      border: 2px solid rgba(15, 22, 26, 0.88);
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .pad.hit .drum-head {
-      box-shadow:
-        inset 0 0 24px rgba(56, 189, 248, 0.35),
-        0 0 18px rgba(56, 189, 248, 0.25);
+      box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.4), 0 0 14px rgba(56, 189, 248, 0.25);
     }
 
     .drum-badge {
-      background: rgba(226, 232, 240, 0.92);
+      background: rgba(226, 232, 240, 0.94);
       color: #0f172a;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-size: clamp(10px, 1.4vw, 14px);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: clamp(9px, 1.8vmin, 13px);
     }
 
     .cymbal-disc {
@@ -205,9 +188,7 @@
           transparent 5px
         ),
         radial-gradient(circle at 35% 30%, #fde68a 0%, #eab308 36%, #b45309 78%, #78350f 100%);
-      box-shadow:
-        0 14px 26px rgba(0, 0, 0, 0.75),
-        inset 0 1px 3px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
       position: relative;
       display: flex;
       align-items: center;
@@ -216,9 +197,6 @@
 
     .pad.hit .cymbal-disc {
       filter: brightness(1.16);
-      box-shadow:
-        0 10px 24px rgba(245, 158, 11, 0.42),
-        inset 0 1px 4px rgba(255, 255, 255, 0.85);
     }
 
     .cymbal-bell {
@@ -227,26 +205,24 @@
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fef9c3, #d97706 75%, #78350f 100%);
       border: 1px solid rgba(120, 53, 15, 0.55);
-      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55);
     }
 
     .cymbal-label {
       position: absolute;
-      bottom: 18%;
+      bottom: 16%;
       font-weight: 900;
-      font-size: clamp(9px, 1.2vw, 12px);
-      letter-spacing: 0.06em;
+      font-size: clamp(8px, 1.5vmin, 11px);
+      letter-spacing: 0.05em;
       color: #291504;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
       pointer-events: none;
     }
 
     .key-hint {
-      margin-top: 3px;
-      font-size: 10px;
+      margin-top: 2px;
+      font-size: clamp(8px, 1.4vmin, 10px);
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.78);
-      background: rgba(0, 0, 0, 0.45);
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.48);
       padding: 1px 5px;
       border-radius: 4px;
       pointer-events: none;
@@ -254,7 +230,7 @@
 
     .cymbal-disc .key-hint {
       position: absolute;
-      top: 15%;
+      top: 14%;
       margin-top: 0;
     }
 
@@ -262,40 +238,40 @@
       display: none;
     }
 
-    /* Posisi default (landscape / desktop) - rapi & tidak tumpang tindih */
-    .p-crash-l  { left: 21%; top: 24%; width: min(17vw, 165px); height: min(17vw, 165px); }
-    .p-splash   { left: 36%; top: 19%; width: min(13.5vw, 130px); height: min(13.5vw, 130px); }
-    .p-crash-r  { left: 56%; top: 21%; width: min(17.5vw, 170px); height: min(17.5vw, 170px); }
-    .p-ride     { left: 77%; top: 27%; width: min(19vw, 185px); height: min(19vw, 185px); }
+    /* Pakai vmin agar proporsional & tidak saling tindih di HP landscape maupun desktop */
+    .p-close-hh { left: 11%; top: 38%; width: 17vmin; height: 17vmin; z-index: 3; }
+    .p-open-hh  { left: 12%; top: 68%; width: 18vmin; height: 18vmin; z-index: 4; }
 
-    /* Hi-Hat di sisi kiri */
-    .p-close-hh { left: 10.5%; top: 47%; width: min(13.5vw, 132px); height: min(13.5vw, 132px); }
-    .p-open-hh  { left: 12.5%; top: 71%; width: min(14.5vw, 142px); height: min(14.5vw, 142px); }
+    .p-crash-l  { left: 24%; top: 23%; width: 20vmin; height: 20vmin; z-index: 2; }
+    .p-splash   { left: 41%; top: 20%; width: 15.5vmin; height: 15.5vmin; z-index: 2; }
+    .p-crash-r  { left: 60%; top: 22%; width: 20.5vmin; height: 20.5vmin; z-index: 2; }
+    .p-ride     { left: 82%; top: 31%; width: 22.5vmin; height: 22.5vmin; z-index: 3; }
 
-    .p-tom1     { left: 32%; top: 41%; width: min(15vw, 148px); height: min(15vw, 148px); }
-    .p-tom2     { left: 48%; top: 38%; width: min(15vw, 148px); height: min(15vw, 148px); }
-    .p-floor    { left: 65%; top: 47%; width: min(17.5vw, 172px); height: min(17.5vw, 172px); }
+    .p-tom1     { left: 32%; top: 44%; width: 18vmin; height: 18vmin; z-index: 5; }
+    .p-tom2     { left: 50%; top: 41%; width: 18vmin; height: 18vmin; z-index: 5; }
+    .p-floor    { left: 70%; top: 56%; width: 21vmin; height: 21vmin; z-index: 6; }
 
-    .p-snare    { left: 48%; top: 58%; width: min(17vw, 166px); height: min(17vw, 166px); }
-    .p-kick-l   { left: 30%; top: 75%; width: min(20vw, 196px); height: min(20vw, 196px); }
-    .p-kick-r   { left: 53%; top: 79%; width: min(20vw, 196px); height: min(20vw, 196px); }
+    .p-snare    { left: 50%; top: 63%; width: 20vmin; height: 20vmin; z-index: 7; }
+    .p-kick-l   { left: 30%; top: 79%; width: 23vmin; height: 23vmin; z-index: 8; }
+    .p-kick-r   { left: 53%; top: 83%; width: 23vmin; height: 23vmin; z-index: 8; }
 
-    /* Posisi portrait / HP */
+    /* Mode portrait (HP tegak) */
     @media (orientation: portrait) {
-      .p-crash-l  { left: 24%; top: 18%; width: min(27vw, 125px); height: min(27vw, 125px); }
-      .p-splash   { left: 48%; top: 15%; width: min(21vw, 98px);  height: min(21vw, 98px); }
-      .p-crash-r  { left: 72%; top: 19%; width: min(27vw, 125px); height: min(27vw, 125px); }
+      .p-close-hh { left: 15%; top: 37%; width: 22vw; height: 22vw; }
+      .p-open-hh  { left: 16%; top: 57%; width: 23vw; height: 23vw; }
 
-      .p-close-hh { left: 15%; top: 38%; width: min(24vw, 112px); height: min(24vw, 112px); }
-      .p-open-hh  { left: 16%; top: 57%; width: min(25vw, 118px); height: min(25vw, 118px); }
+      .p-crash-l  { left: 23%; top: 18%; width: 25vw; height: 25vw; }
+      .p-splash   { left: 48%; top: 15%; width: 19vw; height: 19vw; }
+      .p-crash-r  { left: 73%; top: 19%; width: 25vw; height: 25vw; }
+      .p-ride     { left: 83%; top: 38%; width: 24vw; height: 24vw; }
 
-      .p-tom1     { left: 39%; top: 33%; width: min(24vw, 114px); height: min(24vw, 114px); }
-      .p-tom2     { left: 63%; top: 35%; width: min(24vw, 114px); height: min(24vw, 114px); }
-      .p-floor    { left: 78%; top: 54%; width: min(28vw, 130px); height: min(28vw, 130px); }
+      .p-tom1     { left: 39%; top: 33%; width: 22vw; height: 22vw; }
+      .p-tom2     { left: 62%; top: 35%; width: 22vw; height: 22vw; }
+      .p-floor    { left: 77%; top: 57%; width: 25vw; height: 25vw; }
 
-      .p-snare    { left: 50%; top: 52%; width: min(28vw, 130px); height: min(28vw, 130px); }
-      .p-kick-l   { left: 34%; top: 78%; width: min(35vw, 162px); height: min(35vw, 162px); }
-      .p-kick-r   { left: 66%; top: 78%; width: min(35vw, 162px); height: min(35vw, 162px); }
+      .p-snare    { left: 49%; top: 53%; width: 25vw; height: 25vw; }
+      .p-kick-l   { left: 33%; top: 79%; width: 32vw; height: 32vw; }
+      .p-kick-r   { left: 66%; top: 79%; width: 32vw; height: 32vw; }
     }
   </style>
 </head>
@@ -309,6 +285,13 @@
   <button class="reopen-btn" id="btnReopenBar" type="button">Menu</button>
 
   <main class="stage" id="stage">
+    <button class="pad p-close-hh" data-sound="closeHH" data-key="A" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CLOSE HH</span><span class="key-hint">A</span></span>
+    </button>
+    <button class="pad p-open-hh" data-sound="openHH" data-key="Z" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">OPEN HH</span><span class="key-hint">Z</span></span>
+    </button>
+
     <button class="pad p-crash-l" data-sound="crashL" data-key="Q" type="button">
       <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CRASH</span><span class="key-hint">Q</span></span>
     </button>
@@ -320,13 +303,6 @@
     </button>
     <button class="pad p-ride" data-sound="ride" data-key="R" type="button">
       <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">RIDE</span><span class="key-hint">R</span></span>
-    </button>
-
-    <button class="pad p-close-hh" data-sound="closeHH" data-key="A" type="button">
-      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CLOSE HH</span><span class="key-hint">A</span></span>
-    </button>
-    <button class="pad p-open-hh" data-sound="openHH" data-key="Z" type="button">
-      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">OPEN HH</span><span class="key-hint">Z</span></span>
     </button>
 
     <button class="pad p-tom1" data-sound="tom1" data-key="T" type="button">
@@ -380,7 +356,6 @@
       btnHints.classList.toggle("active", hidden);
     });
 
-    // Web Audio API zero-latency synthesizer
     let audioCtx = null;
     let noiseBuffer = null;
 
@@ -482,39 +457,17 @@
       ensureAudio();
       const now = audioCtx.currentTime;
       switch (name) {
-        case "kick":
-          playKick(now);
-          break;
-        case "snare":
-          playSnare(now);
-          break;
-        case "tom1":
-          playTom(now, 180, 92, 0.28);
-          break;
-        case "tom2":
-          playTom(now, 145, 74, 0.34);
-          break;
-        case "floorTom":
-          playTom(now, 108, 52, 0.44);
-          break;
-        case "closeHH":
-          playMetal(now, 8500, 1.4, 0.075, 0.38, "highpass");
-          break;
-        case "openHH":
-          playMetal(now, 7600, 1.1, 0.48, 0.44, "highpass");
-          break;
-        case "splash":
-          playMetal(now, 6200, 1.2, 0.55, 0.45, "highpass");
-          break;
-        case "crashL":
-          playMetal(now, 4600, 0.9, 1.15, 0.52, "bandpass");
-          break;
-        case "crashR":
-          playMetal(now, 5100, 0.9, 1.25, 0.52, "bandpass");
-          break;
-        case "ride":
-          playMetal(now, 6900, 2.2, 0.75, 0.36, "bandpass");
-          break;
+        case "kick": playKick(now); break;
+        case "snare": playSnare(now); break;
+        case "tom1": playTom(now, 180, 92, 0.28); break;
+        case "tom2": playTom(now, 145, 74, 0.34); break;
+        case "floorTom": playTom(now, 108, 52, 0.44); break;
+        case "closeHH": playMetal(now, 8500, 1.4, 0.075, 0.38, "highpass"); break;
+        case "openHH": playMetal(now, 7600, 1.1, 0.48, 0.44, "highpass"); break;
+        case "splash": playMetal(now, 6200, 1.2, 0.55, 0.45, "highpass"); break;
+        case "crashL": playMetal(now, 4600, 0.9, 1.15, 0.52, "bandpass"); break;
+        case "crashR": playMetal(now, 5100, 0.9, 1.25, 0.52, "bandpass"); break;
+        case "ride": playMetal(now, 6900, 2.2, 0.75, 0.36, "bandpass"); break;
       }
     }
 
