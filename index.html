@@ -1,158 +1,574 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Night Toggle - dari Video</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    /* background transparan kayak di video lu */
-    background: transparent;
-    background-image:
-      linear-gradient(45deg, #eee 25%, transparent 25%),
-      linear-gradient(-45deg, #eee 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #eee 75%),
-      linear-gradient(-45deg, transparent 75%, #eee 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-    font-family: sans-serif;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Real Drum Overhead</title>
+  <style>
+    :root {
+      --bg-a: #0a0c10;
+      --bg-b: #141820;
+      --rib: rgba(255, 255, 255, 0.032);
+      --head-dark: #28363e;
+      --head-mid: #3a4f59;
+      --rim: #c8cfd6;
+      --rim-dark: #555e68;
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
 
-  /* ===== TOGGLE UTAMA ===== */
-  .toggle{
-    position:relative;
-    width:260px;
-    height:110px;
-    display:block;
-    cursor:pointer;
-  }
-  .toggle input{display:none}
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .track{
-    position:absolute;
-    inset:0;
-    background:#3d3d3d;
-    border-radius:999px;
-    border:3px solid #111;
-    box-shadow: 0 8px 20px rgba(0,0,0,.35), inset 0 2px 6px rgba(0,0,0,.4);
-    overflow:hidden;
-    transition:.5s;
-  }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          var(--rib) 0px,
+          var(--rib) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        radial-gradient(circle at 50% 52%, var(--bg-b), var(--bg-a) 78%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
 
-  /* ===== KNOB PUTIH ===== */
-  .knob{
-    position:absolute;
-    top:9px;
-    left:9px;
-    width:88px;
-    height:88px;
-    background:#fff;
-    border-radius:50%;
-    box-shadow: 0 4px 12px rgba(0,0,0,.4);
-    transition:.5s cubic-bezier(.68,-0.15,.27,1.15);
-    z-index:3;
-  }
+    .topbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 20, 29, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
 
-  /* ===== BINTANG KUNING ===== */
-  .star{
-    position:absolute;
-    color:#ffe45e;
-    font-size:26px;
-    text-shadow: 0 0 10px #ffe45e;
-    transition:.5s;
-    z-index:2;
-    animation: twinkle 1.5s infinite alternate;
-  }
-  .star:nth-child(1){ top:16px; left:118px; animation-delay:0s; }
-  .star:nth-child(2){ top:14px; left:168px; font-size:30px; animation-delay:.2s; }
-  .star:nth-child(3){ top:14px; left:214px; font-size:28px; animation-delay:.4s; }
-  .star:nth-child(4){ top:52px; left:118px; font-size:24px; animation-delay:.1s; }
+    .topbar.collapsed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -140%);
+    }
 
-  @keyframes twinkle{
-    from{ transform:scale(1); opacity:1; }
-    to{ transform:scale(1.25); opacity:.7; }
-  }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-  /* ===== BULAN ===== */
-  .moon{
-    position:absolute;
-    right:18px;
-    bottom:12px;
-    font-size:38px;
-    color:#ffe45e;
-    text-shadow: 0 0 12px #ffe45e;
-    transform: rotate(-20deg);
-    transition:.5s;
-    z-index:2;
-  }
+    .btn:active {
+      transform: scale(0.96);
+    }
 
-  /* ===== MATAHARI (pas siang) ===== */
-  .sun{
-    position:absolute;
-    left:20px;
-    top:50%;
-    transform: translateY(-50%) scale(0);
-    font-size:42px;
-    transition:.5s cubic-bezier(.68,-0.15,.27,1.15);
-    z-index:2;
-    filter: drop-shadow(0 0 10px #ffcc00);
-  }
+    .btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
 
-  /* ===== KONDISI AKTIF / SIANG ===== */
-  .toggle input:checked + .track{
-    background:#87ceeb;
-    border-color:#4a90c2;
-  }
-  .toggle input:checked + .track .knob{
-    left:158px;
-    background:#fff8c5;
-    box-shadow: 0 0 20px #ffe45e;
-  }
-  .toggle input:checked + .track .star,
-  .toggle input:checked + .track .moon{
-    opacity:0;
-    transform: translateY(10px) scale(0);
-  }
-  .toggle input:checked + .track .sun{
-    transform: translateY(-50%) scale(1);
-  }
+    .status {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
 
-  p{position:fixed;bottom:20px;color:#888;font-size:13px}
-</style>
+    .reopen-btn {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 29;
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 20, 29, 0.82);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .reopen-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pad {
+      position: absolute;
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.055s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pad.hit {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .drum-shell {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7d8792, var(--rim-dark) 78%, #22272e 100%);
+      padding: clamp(5px, 0.9vw, 11px);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.72),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drum-head {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, var(--head-mid), var(--head-dark) 74%, #192228 100%);
+      border: 2px solid rgba(18, 24, 28, 0.85);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .pad.hit .drum-head {
+      box-shadow:
+        inset 0 0 24px rgba(56, 189, 248, 0.35),
+        0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .drum-badge {
+      background: rgba(226, 232, 240, 0.92);
+      color: #0f172a;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: clamp(10px, 1.4vw, 14px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .cymbal-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.09) 0px,
+          rgba(255, 255, 255, 0.09) 2px,
+          rgba(80, 42, 10, 0.14) 3px,
+          transparent 5px
+        ),
+        radial-gradient(circle at 35% 30%, #fde68a 0%, #eab308 36%, #b45309 78%, #78350f 100%);
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.75),
+        inset 0 1px 3px rgba(255, 255, 255, 0.65);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pad.hit .cymbal-disc {
+      filter: brightness(1.16);
+      box-shadow:
+        0 10px 24px rgba(245, 158, 11, 0.42),
+        inset 0 1px 4px rgba(255, 255, 255, 0.85);
+    }
+
+    .cymbal-bell {
+      width: 24%;
+      height: 24%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef9c3, #d97706 75%, #78350f 100%);
+      border: 1px solid rgba(120, 53, 15, 0.55);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.55);
+    }
+
+    .cymbal-label {
+      position: absolute;
+      bottom: 18%;
+      font-weight: 900;
+      font-size: clamp(9px, 1.2vw, 12px);
+      letter-spacing: 0.06em;
+      color: #291504;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .key-hint {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .cymbal-disc .key-hint {
+      position: absolute;
+      top: 15%;
+      margin-top: 0;
+    }
+
+    body.hide-hints .key-hint {
+      display: none;
+    }
+
+    /* Posisi default (landscape / desktop) - rapi & tidak tumpang tindih */
+    .p-crash-l  { left: 21%; top: 24%; width: min(17vw, 165px); height: min(17vw, 165px); }
+    .p-splash   { left: 36%; top: 19%; width: min(13.5vw, 130px); height: min(13.5vw, 130px); }
+    .p-crash-r  { left: 56%; top: 21%; width: min(17.5vw, 170px); height: min(17.5vw, 170px); }
+    .p-ride     { left: 77%; top: 27%; width: min(19vw, 185px); height: min(19vw, 185px); }
+
+    /* Hi-Hat di sisi kiri */
+    .p-close-hh { left: 10.5%; top: 47%; width: min(13.5vw, 132px); height: min(13.5vw, 132px); }
+    .p-open-hh  { left: 12.5%; top: 71%; width: min(14.5vw, 142px); height: min(14.5vw, 142px); }
+
+    .p-tom1     { left: 32%; top: 41%; width: min(15vw, 148px); height: min(15vw, 148px); }
+    .p-tom2     { left: 48%; top: 38%; width: min(15vw, 148px); height: min(15vw, 148px); }
+    .p-floor    { left: 65%; top: 47%; width: min(17.5vw, 172px); height: min(17.5vw, 172px); }
+
+    .p-snare    { left: 48%; top: 58%; width: min(17vw, 166px); height: min(17vw, 166px); }
+    .p-kick-l   { left: 30%; top: 75%; width: min(20vw, 196px); height: min(20vw, 196px); }
+    .p-kick-r   { left: 53%; top: 79%; width: min(20vw, 196px); height: min(20vw, 196px); }
+
+    /* Posisi portrait / HP */
+    @media (orientation: portrait) {
+      .p-crash-l  { left: 24%; top: 18%; width: min(27vw, 125px); height: min(27vw, 125px); }
+      .p-splash   { left: 48%; top: 15%; width: min(21vw, 98px);  height: min(21vw, 98px); }
+      .p-crash-r  { left: 72%; top: 19%; width: min(27vw, 125px); height: min(27vw, 125px); }
+
+      .p-close-hh { left: 15%; top: 38%; width: min(24vw, 112px); height: min(24vw, 112px); }
+      .p-open-hh  { left: 16%; top: 57%; width: min(25vw, 118px); height: min(25vw, 118px); }
+
+      .p-tom1     { left: 39%; top: 33%; width: min(24vw, 114px); height: min(24vw, 114px); }
+      .p-tom2     { left: 63%; top: 35%; width: min(24vw, 114px); height: min(24vw, 114px); }
+      .p-floor    { left: 78%; top: 54%; width: min(28vw, 130px); height: min(28vw, 130px); }
+
+      .p-snare    { left: 50%; top: 52%; width: min(28vw, 130px); height: min(28vw, 130px); }
+      .p-kick-l   { left: 34%; top: 78%; width: min(35vw, 162px); height: min(35vw, 162px); }
+      .p-kick-r   { left: 66%; top: 78%; width: min(35vw, 162px); height: min(35vw, 162px); }
+    }
+  </style>
 </head>
 <body>
-
-<label class="toggle">
-  <input type="checkbox" id="mode">
-  <div class="track">
-    <!-- Bintang -->
-    <span class="star">★</span>
-    <span class="star">★</span>
-    <span class="star">★</span>
-    <span class="star">★</span>
-    <!-- Bulan -->
-    <span class="moon">☾</span>
-    <!-- Matahari -->
-    <span class="sun">☀️</span>
-    <!-- Knob -->
-    <span class="knob"></span>
+  <div class="topbar" id="topbar">
+    <span class="status" id="statusText">Ketuk pad / tekan key</span>
+    <button class="btn" id="btnHints" type="button">Key: ON</button>
+    <button class="btn" id="btnCloseBar" type="button">Tutup</button>
   </div>
-</label>
 
-<p>Klik toggle-nya buat ganti malam / siang</p>
+  <button class="reopen-btn" id="btnReopenBar" type="button">Menu</button>
 
-<script>
-  // Biar background body ikut ganti pas di-klik (opsional)
-  const cb = document.getElementById('mode');
-  cb.addEventListener('change', () => {
-    document.body.style.backgroundColor = cb.checked ? '#fff' : 'transparent';
-  });
-</script>
+  <main class="stage" id="stage">
+    <button class="pad p-crash-l" data-sound="crashL" data-key="Q" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CRASH</span><span class="key-hint">Q</span></span>
+    </button>
+    <button class="pad p-splash" data-sound="splash" data-key="W" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">SPLASH</span><span class="key-hint">W</span></span>
+    </button>
+    <button class="pad p-crash-r" data-sound="crashR" data-key="E" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CRASH</span><span class="key-hint">E</span></span>
+    </button>
+    <button class="pad p-ride" data-sound="ride" data-key="R" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">RIDE</span><span class="key-hint">R</span></span>
+    </button>
 
+    <button class="pad p-close-hh" data-sound="closeHH" data-key="A" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">CLOSE HH</span><span class="key-hint">A</span></span>
+    </button>
+    <button class="pad p-open-hh" data-sound="openHH" data-key="Z" type="button">
+      <span class="cymbal-disc"><span class="cymbal-bell"></span><span class="cymbal-label">OPEN HH</span><span class="key-hint">Z</span></span>
+    </button>
+
+    <button class="pad p-tom1" data-sound="tom1" data-key="T" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">TOM 1</span><span class="key-hint">T</span></span></span>
+    </button>
+    <button class="pad p-tom2" data-sound="tom2" data-key="Y" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">TOM 2</span><span class="key-hint">Y</span></span></span>
+    </button>
+    <button class="pad p-floor" data-sound="floorTom" data-key="U" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">FLOOR</span><span class="key-hint">U</span></span></span>
+    </button>
+
+    <button class="pad p-snare" data-sound="snare" data-key="S" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">SNARE</span><span class="key-hint">S</span></span></span>
+    </button>
+    <button class="pad p-kick-l" data-sound="kick" data-key="Space" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">KICK</span><span class="key-hint">SPACE</span></span></span>
+    </button>
+    <button class="pad p-kick-r" data-sound="kick" data-key="Enter" type="button">
+      <span class="drum-shell"><span class="drum-head"><span class="drum-badge">KICK</span><span class="key-hint">ENTER</span></span></span>
+    </button>
+  </main>
+
+  <script>
+    const topbar = document.getElementById("topbar");
+    const btnCloseBar = document.getElementById("btnCloseBar");
+    const btnReopenBar = document.getElementById("btnReopenBar");
+    const btnHints = document.getElementById("btnHints");
+    const statusText = document.getElementById("statusText");
+
+    function setBarCollapsed(collapsed) {
+      topbar.classList.toggle("collapsed", collapsed);
+      btnReopenBar.classList.toggle("visible", collapsed);
+      statusText.textContent = collapsed ? "Bar disembunyikan" : "Ketuk pad / tekan key";
+    }
+
+    btnCloseBar.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBarCollapsed(true);
+    });
+
+    btnReopenBar.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setBarCollapsed(false);
+    });
+
+    btnHints.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const hidden = document.body.classList.toggle("hide-hints");
+      btnHints.textContent = hidden ? "Key: OFF" : "Key: ON";
+      btnHints.classList.toggle("active", hidden);
+    });
+
+    // Web Audio API zero-latency synthesizer
+    let audioCtx = null;
+    let noiseBuffer = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx({ latencyHint: "interactive" });
+        const len = audioCtx.sampleRate * 2;
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playKick(now) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(44, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.36);
+
+      gain.gain.setValueAtTime(1.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.43);
+    }
+
+    function playSnare(now) {
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(195, now);
+      osc.frequency.exponentialRampToValueAtTime(105, now + 0.11);
+      oscGain.gain.setValueAtTime(0.65, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.setValueAtTime(1100, now);
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.75, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noise.start(now);
+      noise.stop(now + 0.23);
+    }
+
+    function playTom(now, startFreq, endFreq, decay) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + decay * 0.7);
+      gain.gain.setValueAtTime(0.85, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + decay + 0.02);
+    }
+
+    function playMetal(now, freq, q, decay, gainVal, type = "bandpass") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.setValueAtTime(freq, now);
+      filter.Q.setValueAtTime(q, now);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+      noise.stop(now + decay + 0.02);
+    }
+
+    function triggerSound(name) {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      switch (name) {
+        case "kick":
+          playKick(now);
+          break;
+        case "snare":
+          playSnare(now);
+          break;
+        case "tom1":
+          playTom(now, 180, 92, 0.28);
+          break;
+        case "tom2":
+          playTom(now, 145, 74, 0.34);
+          break;
+        case "floorTom":
+          playTom(now, 108, 52, 0.44);
+          break;
+        case "closeHH":
+          playMetal(now, 8500, 1.4, 0.075, 0.38, "highpass");
+          break;
+        case "openHH":
+          playMetal(now, 7600, 1.1, 0.48, 0.44, "highpass");
+          break;
+        case "splash":
+          playMetal(now, 6200, 1.2, 0.55, 0.45, "highpass");
+          break;
+        case "crashL":
+          playMetal(now, 4600, 0.9, 1.15, 0.52, "bandpass");
+          break;
+        case "crashR":
+          playMetal(now, 5100, 0.9, 1.25, 0.52, "bandpass");
+          break;
+        case "ride":
+          playMetal(now, 6900, 2.2, 0.75, 0.36, "bandpass");
+          break;
+      }
+    }
+
+    const activePointers = new Map();
+
+    document.querySelectorAll(".pad").forEach((pad) => {
+      pad.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        pad.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, pad);
+        pad.classList.add("hit");
+        triggerSound(pad.dataset.sound);
+      });
+
+      const releasePad = (e) => {
+        if (activePointers.has(e.pointerId)) {
+          const p = activePointers.get(e.pointerId);
+          activePointers.delete(e.pointerId);
+          p.classList.remove("hit");
+        }
+      };
+
+      pad.addEventListener("pointerup", releasePad);
+      pad.addEventListener("pointercancel", releasePad);
+    });
+
+    const keyMap = new Map();
+    document.querySelectorAll(".pad").forEach((pad) => {
+      keyMap.set(pad.dataset.key.toLowerCase(), pad);
+    });
+
+    const heldKeys = new Set();
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setBarCollapsed(!topbar.classList.contains("collapsed"));
+        return;
+      }
+      const k = (e.key === " " ? "space" : e.key).toLowerCase();
+      if (heldKeys.has(k)) return;
+      const pad = keyMap.get(k);
+      if (pad) {
+        e.preventDefault();
+        heldKeys.add(k);
+        pad.classList.add("hit");
+        triggerSound(pad.dataset.sound);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const k = (e.key === " " ? "space" : e.key).toLowerCase();
+      heldKeys.delete(k);
+      const pad = keyMap.get(k);
+      if (pad) pad.classList.remove("hit");
+    });
+  </script>
 </body>
 </html>
