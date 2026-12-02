@@ -1,0 +1,10 @@
+phyton
+# input panjang dan lebar dari pengguna
+panjang = float(input("Masukkan panjang:  "))
+lebar = float(input("Masukkan lebar:  "))
+
+# Hitung luas
+Luas = panjang*lebar
+
+# tampilkan hasil
+print("Luas persegi panjang adalah:", luas)
